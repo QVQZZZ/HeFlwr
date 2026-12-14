@@ -1,11 +1,11 @@
-# FedAvg
+# Inclusive
 ## Setup
 To run this example, you need to download this directory to your system. You can do so by running the following command in the shell or git bash:
 ``` shell
 git clone --depth=1 https://github.com/QVQZZZ/HeFlwr.git \
-&& mv HeFlwr/examples/fedavg . \
+&& mv HeFlwr/examples/inclusive . \
 && rm -rf HeFlwr \
-&& cd fedavg
+&& cd inclusive
 ```
 If you have multiple devices installed with HeFlwr and wish to run federated learning across multiple devices, you need to run the above command on the other devices as well.
 
@@ -18,4 +18,4 @@ You need to replace {N} with {1|2|3|4}. All the numerical values represent the s
 ## Results
 You can get the training process loss and acc data on the device terminal running the server.
 
-A `heterofl_test_log.txt` file will be generated in the running directory of each device, which records the device load information during the training process.
+A `fedavg_test_log.txt` file will be generated in the running directory of each device, which records the device load information during the training process.

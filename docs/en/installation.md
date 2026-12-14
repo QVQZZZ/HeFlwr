@@ -36,6 +36,7 @@ To verify that HeFlwr, Flower, PyTorch and Psutil have been successfully install
 python -c "import heflwr; print(heflwr.__version__)"
 python -c "import flwr; print(flwr.__version__)"
 python -c "import torch; print(torch.__version__)"
+python -c "import psutil; print(psutil.__version__)"
 ```
 These commands should return the version numbers of HeFlwr, Flower, PyTorch and Psutil, indicating that they have been successfully installed on your system.
 

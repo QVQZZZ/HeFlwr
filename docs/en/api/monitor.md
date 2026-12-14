@@ -100,7 +100,7 @@ log identifier `identifier` (if `None`, a random string will be used instead), a
     monitor = RemoteMonitor(host="127.0.0.1:5000", interval=5, identifier=None, simple=True)
     ```
 The above initialization methods apply to both `process_monitor` and `thread_monitor`.
-For detailed information about the initialization parameters `identifier` and `simple` for `RemoteMonitor`, please refer to the [`heflwr.log` documentation](TODO).
+For detailed information about the initialization parameters `identifier` and `simple` for `RemoteMonitor`, please refer to the [`heflwr.log` documentation](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/en/api/log.md).
 
 
 ## Setting Monitoring Metrics
@@ -109,7 +109,7 @@ For detailed information about the initialization parameters `identifier` and `s
 - Memory Usage: Monitoring metric enabled by default. It calculates the percentage of memory usage of the monitored process compared to the total memory of the system. Unit: %.
 - Network Traffic: Monitoring metric enabled by default. It monitors the system's upstream and downstream traffic information. Unit: B.
 - Device Power Consumption: Monitoring metric disabled by default, only enabled on devices that support `tegrastats`.
-It monitors the input voltage of the device, the total voltage of CPU / GPU / CV cores, and the SOC voltage excluding CPU / GPU/ CV cores (such as memory and nvdec). Unit: mV.
+It monitors the input power of the device, the total power of CPU / GPU / CV cores, and the SOC power excluding CPU / GPU / CV cores (such as memory and nvdec). Unit: mW.
 
 After initializing the monitor, you can manually add or remove each monitoring metric:
 

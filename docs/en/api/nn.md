@@ -23,6 +23,7 @@ This is because, in model pruning or federated learning, support is only necessa
 > Interval = Tuple[str, str]
 > Intervals = List[Tuple[str, str]]
 > Layer_Range = Union[Interval, Intervals]
+> ```
 Most modules of `heflwr.nn` utilize some predefined data types, such as `Interval`, `Intervals`, `Layer_Range`.
 These types are mainly used to express the range or interval of data. When structurally pruning neural networks, their numerical representations indicate the network parts to be retained.
 
@@ -30,7 +31,7 @@ These types are mainly used to express the range or interval of data. When struc
 representing the start and end of an interval. The two strings respectively represent the start and end positions of the interval, such as `('0', '1/2')` representing the range from the start of the interval to its halfway point.
 - **Intervals**: A list containing multiple Intervals.
 Each Interval represents an independent segment. The Intervals type allows for the representation of multiple disjoint intervals,
-such as `[('0'), ('1/4'), ('2/4', '1')]` representing selecting two intervals of 1/4 length each, covering a total of half the range overall, but at different positions.
+such as `[('0', '1/4'), ('2/4', '3/4')]` representing selecting two intervals of 1/4 length each, covering a total of half the range overall, but at different positions.
 - **Layer_Range**: A union type that can be an Interval or Intervals,
 providing greater flexibility in defining certain ranges or intervals.
 
@@ -48,9 +49,10 @@ The aforementioned string types should be represented as a fraction (such as `'1
 >     in_features_ranges: Layer_Range = ('0', '1'), 
 >     out_features_ranges: Layer_Range = ('0', '1'),
 > )
+> ```
 Create a structurally pruned linear layer based on the provided number of features and feature ranges.
 For the structurally pruned linear layer, the number of input features will be calculated based on the `in_features` variable and the `in_features_ranges` variable,
-and the number of output channels will be calculated based on the `out_features` variable and the `out_features_ranges` variable.
+and the number of output features will be calculated based on the `out_features` variable and the `out_features_ranges` variable.
 
 
 ### Parameters
@@ -61,13 +63,13 @@ and the number of output channels will be calculated based on the `out_features`
 - **out_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - Range of output features to be retained. Default: `('0', '1')`.
 
 ### Methods
-- `reset_parameters_from_father_layer(self: Self, father_layer: Union[flwr.nn.SSLinear, torch.nn.Linear]) -> None`
+- `reset_parameters_from_father_layer(self: Self, father_layer: Union[heflwr.nn.SSLinear, torch.nn.Linear]) -> None`
   - Description
     - Inherit corresponding parameters from the parent layer `father_layer` and apply them to the current layer.
     - This method allows the current layer to be initialized or updated based on the parameters of the parent layer, especially suitable for scenarios where the server distributes models to clients in model pruning or federated learning.
   - Parameters
     - `self`: Current object.
-    - `father_layer`: Parent linear layer from which to inherit parameters. Can be `flwr.nn.SSLinear` or `torch.nn.Linear`.
+    - `father_layer`: Parent linear layer from which to inherit parameters. Can be `heflwr.nn.SSLinear` or `torch.nn.Linear`.
   - Returns - `None`.
 
 ## SSConv2d
@@ -75,7 +77,7 @@ and the number of output channels will be calculated based on the `out_features`
 > class heflwr.nn.SSConv2d(
 >     in_channels: int,
 >     out_channels: int,
->     kernel_size:  Union[int, Tuple[int, int]],
+>     kernel_size: Union[int, Tuple[int, int]],
 >     stride: Union[int, Tuple[int, int]] = 1,
 >     padding: Union[int, Tuple[int, int]] = 0,
 >     dilation: Union[int, Tuple[int, int]] = 1,
@@ -84,6 +86,7 @@ and the number of output channels will be calculated based on the `out_features`
 >     in_channels_ranges: Layer_Range = ('0', '1'), 
 >     out_channels_ranges: Layer_Range = ('0', '1'),
 > )
+> ```
 Create a structurally pruned convolutional layer based on the provided number of channels and channel ranges.
 For the structurally pruned convolutional layer, the number of input channels will be calculated based on the `in_channels` variable and the `in_channels_ranges` variable,
 and the number of output channels will be calculated based on the `out_channels` variable and the `out_channels_ranges` variable.
@@ -97,15 +100,15 @@ and the number of output channels will be calculated based on the `out_channels`
 - **dilation** (<font color=#ED564A>_Union[int, Tuple[int, int]]_</font>, _optional_) - Refer to the [torch.nn.Conv2d documentation](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d).
 - **groups** (<font color=#ED564A>_int_</font>, _optional_) - Refer to the [torch.nn.Conv2d documentation](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d).
 - **bias** (<font color=#ED564A>_bool_</font>, _optional_) - If set to False, the layer will not learn an additional bias. Default: `True`.
-- **in_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - Range of input channels to be retained. Default: `('0', '1')`.
-- **out_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - Range of output channels to be retained. Default: `('0', '1')`.
+- **in_channels_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - Range of input channels to be retained. Default: `('0', '1')`.
+- **out_channels_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - Range of output channels to be retained. Default: `('0', '1')`.
 
 ### Methods
-- `reset_parameters_from_father_layer(self: Self, father_layer: Union[flwr.nn.SSConv2d, torch.nn.Conv2d]) -> None`
+- `reset_parameters_from_father_layer(self: Self, father_layer: Union[heflwr.nn.SSConv2d, torch.nn.Conv2d]) -> None`
   - Description
     - Inherit corresponding parameters from the parent layer `father_layer` and apply them to the current layer.
     - This method allows the current layer to be initialized or updated based on the parameters of the parent layer, especially suitable for scenarios where the server distributes models to clients in model pruning or federated learning.
   - Parameters
     - `self`: Current object.
-    - `father_layer`: Parent convolutional layer from which to inherit parameters. Can be `flwr.nn.SSConv2d` or `torch.nn.Conv2d`.
+    - `father_layer`: Parent convolutional layer from which to inherit parameters. Can be `heflwr.nn.SSConv2d` or `torch.nn.Conv2d`.
   - Returns - `None`.

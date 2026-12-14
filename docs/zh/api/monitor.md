@@ -1,6 +1,6 @@
 # heflwr.monitor
 
-`heflwr.monitor` 模块为为任何 Python 程序的执行提供了资源监控的功能.
+`heflwr.monitor` 模块为任何 Python 程序的执行提供了资源监控的功能.
 在资源受限的深度学习和物联网联邦学习的场景下, 训练设备面临着有限的计算 / 存储 / 网络 / 电池等资源,
 通过 `heflwr.monitor` 模块, 训练设备的资源使用情况将得到持续追踪,
 并实时性地写入本地文件系统或发送给远程的联邦学习服务器.
@@ -100,15 +100,15 @@ from heflwr.monitor.thread_monitor import RemoteMonitor
     ```
 以上的初始化方式对于 `process_monitor` 和 `thread_monitor` 全部适用.
 
-有关 `RemoteMonitor` 初始化参数 `identifier` 和 `simple` 的详细信息, 请查看 [`heflwr.log` 文档](TODO).
+有关 `RemoteMonitor` 初始化参数 `identifier` 和 `simple` 的详细信息, 请查看 [`heflwr.log` 文档](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/log.md).
 
 ## 设置监控指标
 `heflwr.monitor` 支持监控四类指标:
-- CPU 使用率: 默认开启的监控指标. 统计被监控进程的 CPU 使用率占用系统总 CPU 使用率的比例 单位: %.
+- CPU 使用率: 默认开启的监控指标. 统计被监控进程的 CPU 使用率占用系统总 CPU 使用率的比例. 单位: %.
 - 内存使用率: 默认开启的监控指标. 统计被监控进程的内存占用系统总内存的比例. 单位: %.
 - 网络流量: 默认开启的监控指标. 统计系统的上行和下行流量信息. 单位: B.
 - 设备功耗: 默认关闭的监控指标, 仅在支持 `tegrastats` 的设备上启用.
-统计设备的输入电压, CPU / GPU / CV 核心的合计电压, 除 CPU / GPU/ CV 核心以外的 SOC 电压 (如内存和 nvdec 等特殊设备). 单位: mV.
+统计设备的输入功耗, CPU / GPU / CV 核心的合计功耗, 除 CPU / GPU / CV 核心以外的 SOC 功耗 (如内存和 nvdec 等特殊设备). 单位: mW.
 
 在初始化监控器后, 可以手动加入或去除各个监控指标:
 ```python

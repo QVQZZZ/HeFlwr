@@ -9,8 +9,6 @@ git clone --depth=1 https://github.com/QVQZZZ/HeFlwr.git \
 ```
 If you have multiple devices installed with HeFlwr and wish to run federated learning across multiple devices, you need to run the above command on the other devices as well.
 
-To run this example, you need to modify the `server_address` in the `client{N}.py` file and the client IP in `strategy.py`.
-
 ## Running
 Choose a device you prefer and run `server.py` to let it act as the federated learning server.
 

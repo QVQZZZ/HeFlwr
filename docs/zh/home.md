@@ -12,6 +12,6 @@
 - [heflwr.fed](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/fed.md)
 - [heflwr.log](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/log.md)
 - [heflwr.monitor](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/monitor.md)
-- [heflwr.nn](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/fed.md)
+- [heflwr.nn](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/nn.md)
 
 

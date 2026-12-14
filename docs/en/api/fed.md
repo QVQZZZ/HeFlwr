@@ -3,7 +3,7 @@ The `heflwr.fed` module provides direct support for aggregation and distribution
 For federated learning under system heterogeneity, direct aggregation and distribution of parameters are not feasible. `heflwr.fed` provides support for PyTorch and Flower aggregation and distribution functions.
 
 The `heflwr.fed` module provides APIs supporting PyTorch and Flower to facilitate research on federated learning under system heterogeneity. This module provides three functions: `aggregate_layer`, `extract`, and `merge`.
-- With the `aggregate_layer` function and the `reset_parameters_from_father` method of members in `heflwr.nn`, you can quickly build a simulated federated learning system implemented using PyTorch.
+- With the `aggregate_layer` function and the `reset_parameters_from_father_layer` method of members in `heflwr.nn`, you can quickly build a simulated federated learning system implemented using PyTorch.
 - With the `extract` and `merge` functions, you can quickly build a federated learning system implemented using Flower, which can be deployed in real-world application environments without the need to focus on low-level parameter transmission serialization protocols and communication details.
 
 ## aggregate_layer
@@ -12,9 +12,10 @@ The `heflwr.fed` module provides APIs supporting PyTorch and Flower to facilitat
 >                 subset_layers: List[heflwr.nn.SUPPORT_LAYER],
 >                 weights: List[int],
 > ) -> None
+> ```
 Aggregate parameters from multiple client layers (`subset_layers`) into the global layer (`global_layer`),
 where the influence of each client layer on the global layer is proportional to its associated weight.
-For the definition of `SUPPORT_LAYER`, please refer to [`heflwr.nn` documentation](TODO).
+For the definition of `SUPPORT_LAYER`, please refer to [`heflwr.nn` documentation](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/en/api/nn.md).
 
 ### Parameters
 - **global_layer** (<font color=#ED564A>_heflwr.nn.SUPPORT_LAYER_</font>) - The global parameter layer to aggregate as the target.
@@ -31,6 +32,7 @@ For the definition of `SUPPORT_LAYER`, please refer to [`heflwr.nn` documentatio
 >         client_net: torch.nn.Module,
 >         server_net: torch.nn.Module,
 > ) -> flwr.common.typing.Parameters
+> ```
 Extract complete parameters `parameters` matching `server_net` according to the pruning structure of `client_net`,
 used for the scenario where the server distributes model parameters to clients in Flower federated learning.
 Returns the extracted local parameters, resets the parameters of `server_net` to `parameters`,
@@ -54,8 +56,9 @@ and resets the parameters of `client_net` to the returned values.
 >       client_nets: List[torch.nn.Module],
 >       server_net: torch.nn.Module,
 > ) -> flwr.common.typing.Parameters
+> ```
 The parameters from models of multiple clients (contained in `results`) are aggregated using heterogeneous weighted aggregation.
-used for the scenario where the server aggregates local training results from various clients in Flower federated learning.
+Used for the scenario where the server aggregates local training results from various clients in Flower federated learning.
 Returns the parameters after heterogeneous weighted aggregation, resets the parameters of each object in `client_nets` to the corresponding parameters in `results`,
 and resets the parameters of `server_net` to the returned values.
 
