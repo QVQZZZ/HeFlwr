@@ -1,4 +1,8 @@
-![](https://github.com/QVQZZZ/HeFlwr/blob/main/pictures/name_logo.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../pictures/logo_dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="../../pictures/logo_light.svg">
+  <img src="../../pictures/logo_light.svg" width="380" alt="HeFlwr Logo">
+</picture>
 
 > #### A toolkit for system-heterogeneous federated learning research and deployment 
 

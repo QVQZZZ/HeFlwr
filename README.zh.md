@@ -1,5 +1,9 @@
 <div align="center">
-    <img src='https://github.com/QVQZZZ/HeFlwr/blob/main/pictures/logo.png' width="250" alt="logo">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="pictures/logo_dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="pictures/logo_light.svg">
+    <img src="pictures/logo_light.svg" width="420" alt="HeFlwr Logo">
+  </picture>
 </div>
 <h1 align="center"> HeFlwr: 用于异构设备的联邦学习框架 </h1>
 <div align="center">
