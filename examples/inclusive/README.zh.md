@@ -1,11 +1,11 @@
-# FedAvg
+# Inclusive
 ## 配置
 为了运行本案例，您需要将本目录下载到您的系统中，您可以通过在 shell 或 git bash 中运行以下命令来实现：
 ``` shell
 git clone --depth=1 https://github.com/QVQZZZ/HeFlwr.git \
-&& mv HeFlwr/examples/fedavg . \
+&& mv HeFlwr/examples/inclusive . \
 && rm -rf HeFlwr \
-&& cd fedavg
+&& cd inclusive
 ```
 如果您有多个安装了 HeFlwr 的设备，并希望在多个设备之间运行联邦学习。您还需要在另外的设备中运行上述命令。
 

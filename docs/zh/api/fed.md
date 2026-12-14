@@ -6,7 +6,7 @@
 `heflwr.fed` 模块提供了支持 PyTorch 和 Flower 的 APIs,
 以支持对系统异构性下的联邦学习研究. 该模块提供 `aggregate_layer`, `extract`, `merge` 三个函数.
 - 借助 `aggregate_layer` 函数以及
-`fed.nn` 中成员的 `reset_parameters_from_father` 方法,
+`heflwr.nn` 中成员的 `reset_parameters_from_father_layer` 方法,
 可以快速构建一个利用 PyTorch 实现的模拟联邦学习系统.
 - 借助 `extract` 以及 `merge` 函数, 可以快速构建一个利用 Flower 实现的,
 可以部署于真实应用环境下的联邦学习系统, 而不必关注底层参数传输的序列化协议以及通信细节.
@@ -17,9 +17,10 @@
 >                 subset_layers: List[heflwr.nn.SUPPORT_LAYER],
 >                 weights: List[int],
 > ) -> None
+> ```
 将来自多个子层 (`subset_layers`) 的参数聚合到全局层 (`global_layer`) 中,
 其中每个子层对全局层的影响与其关联的权重成正比.
-`SUPPORT_LAYER` 的定义, 请参阅 [`heflwr.nn` 文档](TODO).
+`SUPPORT_LAYER` 的定义, 请参阅 [`heflwr.nn` 文档](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/nn.md).
 
 ### 参数
 - **global_layer** (<font color=#ED564A>_heflwr.nn.SUPPORT_LAYER_</font>) - 作为聚合目标的全局参数层.
@@ -36,13 +37,14 @@
 >         client_net: torch.nn.Module,
 >         server_net: torch.nn.Module,
 > ) -> flwr.common.typing.Parameters
+> ```
 将匹配 `server_net` 的完整参数 `parameters` 按照 `client_net` 的剪枝结构进行提取,
 用于 Flower 联邦学习中服务器向客户端分发模型参数的情形.
 返回提取后的局部参数, 并将 `server_net` 的参数重新设置为 `parameters`,
 将 `client_net` 的参数重新设置为返回值.
 
 ### 参数
-- **parameters** (<font color=#ED564A>_flwr.common.typing.Parameters_</font>) -.
+- **parameters** (<font color=#ED564A>_flwr.common.typing.Parameters_</font>) -
 当前全局模型的参数对象.
 - **client_net** (<font color=#ED564A>_torch.nn.Module_</font>) -
 以 `SUPPORT_LAYER` 构建的客户端模型对象或与客户端模型结构一致的模型对象.
@@ -63,6 +65,7 @@
 >       client_nets: List[torch.nn.Module],
 >       server_net: torch.nn.Module,
 > ) -> flwr.common.typing.Parameters
+> ```
 将来自多个客户端模型的参数 (包含在 `results` 中) 进行异构加权聚合,
 用于 Flower 联邦学习中服务器聚合各个客户端本地训练结果的情形.
 返回异构加权聚合后的参数, 并将 `client_nets` 中的每个对象的参数重新设置为对应 `results` 中的参数,
@@ -80,4 +83,4 @@
 - 返回值 - 经过异构加权聚合后的参数.
 - 副作用
   - 将 `server_net` 的参数重新设置为返回值.
-  - 将 `client_nets` 中的每个对象的参数重新设置为对应对应 `results` 中的参数.
+  - 将 `client_nets` 中的每个对象的参数重新设置为对应 `results` 中的参数.

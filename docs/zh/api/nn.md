@@ -13,7 +13,7 @@
 (这意味着你不需要下载或使用 Flower, 也仍然可以使用 `heflwr.nn` 来构建你的异构联邦学习程序)
 
 `heflwr.nn` 模块提供 `SSConv2d`, `SSLinear`, `SSBatchNorm2d` 等模块 (这些模块构成类型 `SUPPORT_LAYER`).
-其中前缀 `SS` 是术语 `SubSet` 的缩写, 该术语来自一篇研究联邦学习中系统异构型的综述论文 [Federated Learning for Computationally-Constrained
+其中前缀 `SS` 是术语 `SubSet` 的缩写, 该术语来自一篇研究联邦学习中系统异构性的综述论文 [Federated Learning for Computationally-Constrained
  Heterogeneous Devices: A Survey](https://arxiv.org/abs/2307.09182).
 对于 `torch.nn` 中不包含显式参数的模块 (如`torch.nn.MaxPool2d`), `heflwr.nn` 不提供对应的 `SSLayer` 实现.
 这是因为在模型剪枝或联邦学习中, 都只需要对带参数模块提供对应的支持.
@@ -24,6 +24,7 @@
 > Interval = Tuple[str, str]
 > Intervals = List[Tuple[str, str]]
 > Layer_Range = Union[Interval, Intervals]
+> ```
 `heflwr.nn` 的大多数模块利用了一些预定义的数据类型, 如 `Interval`, `Intervals`, `Layer_Range`.
 这些类型主要用于表达数据的范围或区间. 在对神经网络进行结构化剪枝时, 它们的数值表示需要保留的网络部分.
 
@@ -31,7 +32,7 @@
 表示一个区间的开始和结束. 两个字符串分别表示区间的开始和结束位置, 如 `('0', '1/2')` 表示从区间开始到其一半的范围.
 - **Intervals**: 一个包含多个 Interval 的列表.
 每个 Interval 表示一段独立的区间, Intervals 类型允许表示多个不连续的区间,
-如 `[('0'), ('1/4'), ('2/4', '1')]` 表示选取两个 1/4 长度范围的区间, 总共覆盖了整体一半的范围, 但位于不同的位置.
+如 `[('0', '1/4'), ('2/4', '3/4')]` 表示选取两个 1/4 长度范围的区间, 总共覆盖了整体一半的范围, 但位于不同的位置.
 - **Layer_Range**: 一个联合类型, 它可以是一个 Interval 或 Intervals,
 这使得在定义某些范围或者区间时提供了更大的灵活性.
 
@@ -49,9 +50,10 @@
 >     in_features_ranges: Layer_Range = ('0', '1'), 
 >     out_features_ranges: Layer_Range = ('0', '1'),
 > )
+> ```
 根据提供的特征数量以及特征范围创建一个结构化剪枝后的线性层.
 结构化剪枝后的线性层, 其输入特征数将通过 `in_features` 变量和 `in_features_ranges` 变量计算得出,
-输出通道数将通过 `out_features` 变量和 `out_features_ranges` 变量计算得出.
+输出特征数将通过 `out_features` 变量和 `out_features_ranges` 变量计算得出.
 
 ### 参数
 - **in_features** (<font color=#ED564A>_int_</font>) - 输入特征的数量
@@ -61,13 +63,13 @@
 - **out_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - 需要保留的输出特征的范围. 默认值: `('0', '1')`
 
 ### 方法
-- `reset_parameters_from_father_layer(self: Self, father_layer: Union[flwr.nn.SSLinear, torch.nn.Linear]) -> None`
+- `reset_parameters_from_father_layer(self: Self, father_layer: Union[heflwr.nn.SSLinear, torch.nn.Linear]) -> None`
   - 描述
     - 从父层 `father_layer` 继承对应位置的参数并应用于当前层.
     - 这个方法允许当前层根据父层的参数进行初始化或更新, 特别适用于模型剪枝或联邦学习中服务器为客户端分发模型的场景.
   - 参数
     - `self`: 当前对象. 
-    - `father_layer`: 要继承参数的父线性层. 可以是 `flwr.nn.SSLinear` 或 `torch.nn.Linear`.
+    - `father_layer`: 要继承参数的父线性层. 可以是 `heflwr.nn.SSLinear` 或 `torch.nn.Linear`.
   - 返回 - `None`.
 
 ## SSConv2d
@@ -75,7 +77,7 @@
 > class heflwr.nn.SSConv2d(
 >     in_channels: int,
 >     out_channels: int,
->     kernel_size:  Union[int, Tuple[int, int]],
+>     kernel_size: Union[int, Tuple[int, int]],
 >     stride: Union[int, Tuple[int, int]] = 1,
 >     padding: Union[int, Tuple[int, int]] = 0,
 >     dilation: Union[int, Tuple[int, int]] = 1,
@@ -84,6 +86,7 @@
 >     in_channels_ranges: Layer_Range = ('0', '1'), 
 >     out_channels_ranges: Layer_Range = ('0', '1'),
 > )
+> ```
 根据提供的通道数量以及特征范围创建一个结构化剪枝后的卷积层.
 结构化剪枝后的卷积层, 其输入通道数将通过 `in_channels` 变量和 `in_channels_ranges` 变量计算得出,
 输出通道数将通过 `out_channels` 变量和 `out_channels_ranges` 变量计算得出.
@@ -97,15 +100,15 @@
 - **dilation** (<font color=#ED564A>_Union[int, Tuple[int, int]]_</font>, _optional_) - 请参考 [torch.nn.Conv2d文档](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d)
 - **groups** (<font color=#ED564A>_int_</font>, _optional_) - 请参考 [torch.nn.Conv2d文档](https://pytorch.org/docs/stable/generated/torch.nn.Conv2d.html#torch.nn.Conv2d)
 - **bias** (<font color=#ED564A>_bool_</font>, _optional_) - 如果设置为 False, 该层将不会学习附加偏差. 默认值: `True`
-- **in_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - 需要保留的输入通道的范围. 默认值: `('0', '1')`
-- **out_features_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - 需要保留的输出通道的范围. 默认值: `('0', '1')`
+- **in_channels_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - 需要保留的输入通道的范围. 默认值: `('0', '1')`
+- **out_channels_ranges** (<font color=#ED564A>_Layer_Range_</font>, _optional_) - 需要保留的输出通道的范围. 默认值: `('0', '1')`
 
 ### 方法
-- `reset_parameters_from_father_layer(self: Self, father_layer: Union[flwr.nn.SSConv2d, torch.nn.Conv2d]) -> None`
+- `reset_parameters_from_father_layer(self: Self, father_layer: Union[heflwr.nn.SSConv2d, torch.nn.Conv2d]) -> None`
   - 描述
     - 从父层 `father_layer` 继承对应位置的参数并应用于当前层.
     - 这个方法允许当前层根据父层的参数进行初始化或更新, 特别适用于模型剪枝或联邦学习中服务器为客户端分发模型的场景.
   - 参数
     - `self`: 当前对象.
-    - `father_layer`: 要继承参数的父卷积层. 可以是 `flwr.nn.SSConv2d` 或 `torch.nn.Conv2d`.
+    - `father_layer`: 要继承参数的父卷积层. 可以是 `heflwr.nn.SSConv2d` 或 `torch.nn.Conv2d`.
   - 返回 - `None`.

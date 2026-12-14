@@ -29,12 +29,12 @@ if __name__ == '__main__':
 [`heflwr.monitor` API 文档](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/monitor.md)。
 
 ## 如何创建一个结构化剪枝的神经网络？
-不同于掩码的伪剪枝方案, 结构化剪枝可以显著降低神经网络的训练开销或推理开销。利用
+不同于掩码的伪剪枝方案，结构化剪枝可以显著降低神经网络的训练开销或推理开销。利用
 `heflwr.nn` 模块，可以快速构建一个结构化剪枝的神经网络：支持每个单独的网络层都能够自定义剪枝的位置和比例，并且保持和 PyTorch 接近一致的 API。
 
 在下面的示例中，我们用 `SSConv2d` 和 `SSLinear` 创建了一个简单的卷积神经网络（术语 "SS" 是 "SubSet" 的缩写），并用初始化参数 `p`
-来控制神经网路中的每层都采用相同的保留度（保留度 = 1 - 剪枝率）。为了使模型能够运行在原任务上，我们需要保持网络的输入和输出维度不变，即网络中第一个卷积层的 `in_channels_ranges`
-和网络最后中最后一个线性层的 `out_features_ranges` 始终保持为 `('0', '1')`。
+来控制神经网络中的每层都采用相同的保留度（保留度 = 1 - 剪枝率）。为了使模型能够运行在原任务上，我们需要保持网络的输入和输出维度不变，即网络中第一个卷积层的 `in_channels_ranges`
+和网络中最后一个线性层的 `out_features_ranges` 始终保持为 `('0', '1')`。
 ```python
 import torch
 import torch.nn as nn
@@ -69,7 +69,6 @@ net2 = CifarCNN(p = "2/4"); y2 = net2(x)
 net3 = CifarCNN(p = "3/4"); y3 = net3(x)
 net4 = CifarCNN(p = "4/4"); y4 = net4(x)
 ```
-该程序创建了 4 种保留度的神经网络，其中 `net4` 未经过剪枝。对于每个剪枝网络层，我们还可以选择多个不同的剪枝位置，并利用它们特殊方法从父网络层种获取相应位置的参数，
-探索更多的
+该程序创建了 4 种保留度的神经网络，其中 `net4` 未经过剪枝。对于每个剪枝网络层，我们还可以选择多个不同的剪枝位置，并利用它们特殊方法从父网络层中获取相应位置的参数，
 探索更多的剪枝使用方法，请参考
 [`heflwr.nn` API 文档](https://github.com/QVQZZZ/HeFlwr/blob/main/docs/zh/api/nn.md)。

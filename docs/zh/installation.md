@@ -9,7 +9,7 @@
 pip install heflwr
 ```
 
-## Installing Flower and PyTorch
+## 安装 Flower、PyTorch 和 Psutil
 为了完整使用 HeFlwr 的功能，还需要安装 Flower、PyTorch 以及 Psutil。按照以下步骤安装它们：
 
 1. 使用 `pip` 安装 Flower：
@@ -27,7 +27,7 @@ pip install heflwr
     ```
    
 3. 为了更好地利用 HeFlwr 资源监控器，还需要下载 Psutil：
-   ```
+   ``` shell
    pip install psutil
    ```
 

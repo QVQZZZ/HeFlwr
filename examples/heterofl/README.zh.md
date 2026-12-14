@@ -9,7 +9,6 @@ git clone --depth=1 https://github.com/QVQZZZ/HeFlwr.git \
 ```
 如果您有多个安装了 HeFlwr 的设备，并希望在多个设备之间运行联邦学习。您还需要在另外的设备中运行上述命令。
 
-为了运行此案例，您需要修改 `client{N}.py` 文件中的 `server_address` 以及 `strategy.py` 中的客户端 IP。
 ## 运行
 选择一个您喜欢的设备，运行 `server.py` 以让它充当联邦学习服务器。
 
@@ -23,7 +22,7 @@ python client.py --server_address 127.0.0.1:8080 --client_num 4 --cid 2 --datase
 python client.py --server_address 127.0.0.1:8080 --client_num 4 --cid 3 --dataset cifar10 --partition noniid --alpha 0.5 --batch_size 32 --p 3/4
 python client.py --server_address 127.0.0.1:8080 --client_num 4 --cid 4 --dataset cifar10 --partition noniid --alpha 0.5 --batch_size 32 --p 1
 ```
-这将会使用 ResNet-18 网络对 CIFAR-10 数据集进行联邦学习，总通信轮次为 3，客户端数量为 4，采用 alpha=0.5 的迪利克雷分布对数据集进行分区。
+这将会使用 ResNet-18 网络对 CIFAR-10 数据集进行联邦学习，总通信轮次为 3，客户端数量为 4，采用 alpha=0.5 的狄利克雷分布对数据集进行分区。
 每个客户端训练不同宽度的网络。
 
 或者，您可以采用我们提供的单机运行脚本来快速复现 [HeFlwr 主页](https://github.com/QVQZZZ/HeFlwr/blob/main/README.zh.md) 中的实验：
